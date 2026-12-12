@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>safe-redact · Real redaction, in your browser</title>
+    <meta name="description" content="Redact PDFs and photos for real and strip hidden location data. Runs entirely in your browser: nothing is uploaded." />
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <!-- Nothing leaves the page: no network access except loading this app itself. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <span>safe-redact</span>
+      </div>
+      <span class="badge" title="Your files are processed on this device and never uploaded">
+        <span class="dot" aria-hidden="true"></span> Nothing leaves your device
+      </span>
+    </header>
+
+    <main id="app">
+      <section id="landing" class="landing">
+        <h1>Redact documents <em>for real.</em></h1>
+        <p class="lede">
+          Black boxes drawn over a PDF usually leave the text underneath, one copy and paste away. safe-redact
+          flattens every page so the hidden data is <strong>actually gone</strong>, finds emails, phone numbers, SSNs and
+          card numbers for you, and strips the GPS location out of photos.
+        </p>
+        <label id="dropzone" class="dropzone" tabindex="0">
+          <input id="file-input" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden />
+          <span class="drop-icon" aria-hidden="true"></span>
+          <span class="drop-title">Drop a PDF or photo here</span>
+          <span class="drop-sub">or click to choose · PDF, JPG, PNG, WebP</span>
+        </label>
+        <button id="sample" class="link-button" type="button">Try it with a sample bank letter</button>
+        <ul class="points">
+          <li><b>Private by design.</b> Files never leave your browser. Works offline.</li>
+          <li><b>Verified output.</b> The exported PDF is re-opened and checked for leftover text.</li>
+          <li><b>Metadata scrubbed.</b> Author, editing software and photo GPS are removed.</li>
+        </ul>
+      </section>
+
+      <section id="workspace" class="workspace" hidden>
+        <aside class="panel" aria-label="Tools">
+          <div class="file-row">
+            <span id="file-name" class="file-name"></span>
+            <button id="close" class="icon-button" type="button" aria-label="Close file">✕</button>
+          </div>
+
+          <section id="metadata" class="card warn" hidden>
+            <h2>This photo is leaking data</h2>
+            <dl id="metadata-list"></dl>
+            <p class="muted">All of it is removed when you export.</p>
+          </section>
+
+          <section id="detect" class="card">
+            <h2>Auto-detect</h2>
+            <fieldset class="checks">
+              <legend class="sr-only">What to find</legend>
+              <label><input type="checkbox" name="kind" value="email" checked /> Emails</label>
+              <label><input type="checkbox" name="kind" value="phone" checked /> Phone numbers</label>
+              <label><input type="checkbox" name="kind" value="ssn" checked /> SSNs</label>
+              <label><input type="checkbox" name="kind" value="card" checked /> Card numbers</label>
+            </fieldset>
+            <label class="field">
+              <span>Also find these words</span>
+              <input id="terms" type="text" placeholder="e.g. Jordan Lee, 1427 Maple Grove" />
+            </label>
+            <button id="find" class="button secondary" type="button">Find &amp; mark</button>
+            <p id="find-result" class="muted" aria-live="polite"></p>
+          </section>
+
+          <section class="card">
+            <h2>Manual</h2>
+            <p class="muted">Drag on a page to draw a box. Select a box and press Delete to remove it.</p>
+            <div class="row">
+              <button id="undo" class="button ghost" type="button" disabled>Undo</button>
+              <button id="clear" class="button ghost" type="button" disabled>Clear all</button>
+            </div>
+          </section>
+
+          <section class="card export">
+            <p><span id="count">0</span> redactions</p>
+            <button id="export" class="button primary" type="button" disabled>Export redacted file</button>
+            <p id="status" class="status" aria-live="polite"></p>
+          </section>
+        </aside>
+
+        <div id="pages" class="pages" aria-label="Document pages"></div>
+      </section>
+
+      <div id="drag-overlay" class="drag-overlay" hidden>Drop to open</div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

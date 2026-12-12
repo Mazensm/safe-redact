@@ -1,0 +1,11 @@
+{
+  "name": "safe-redact",
+  "short_name": "safe-redact",
+  "description": "Redact PDFs and photos for real, entirely in your browser.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
